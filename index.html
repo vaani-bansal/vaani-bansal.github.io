@@ -5,49 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="GOGpSudTWowOzTeJH6T9K95AFL1zQbNas-0zpMaBC28" />
     <title>Vaani Bansal | Portfolio</title>
-    
-    <!-- Playful, highly readable fonts: Quicksand for headings, Nunito for text -->
+
+    <!-- Modern, friendly fonts: Fredoka for playful headings, Nunito for crisp readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind CSS for modern layout and responsiveness -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Nunito', 'sans-serif'],
-                        heading: ['Quicksand', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif'],
                     },
                     colors: {
                         candy: {
-                            blue: '#38bdf8',
-                            pink: '#fb7185',
-                            purple: '#a78bfa',
-                            yellow: '#fbbf24',
-                            mint: '#34d399'
+                            blue: '#0ea5e9',
+                            pink: '#f43f5e',
+                            purple: '#8b5cf6',
+                            yellow: '#f59e0b',
+                            mint: '#10b981'
                         }
                     },
-                    animation: {
-                        'float-slow': 'float 8s ease-in-out infinite',
-                        'float-fast': 'float 5s ease-in-out infinite',
-                        'wiggle': 'wiggle 1s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
-                        },
-                        wiggle: {
-                            '0%, 100%': { transform: 'rotate(-3deg)' },
-                            '50%': { transform: 'rotate(3deg)' },
-                        }
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(99, 102, 241, 0.14)',
+                        'card': '0 4px 20px -4px rgba(15, 23, 42, 0.06)',
+                        'pop': '0 12px 28px -8px rgba(14, 165, 233, 0.28)',
                     }
                 }
             }
@@ -56,463 +46,644 @@
 
     <style>
         body {
-            /* Soft, bright, sunny gradient background */
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fce7f3 100%);
+            background-color: #f8faff;
+            background-image:
+                radial-gradient(at 8% 10%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+                radial-gradient(at 92% 8%, rgba(251, 113, 133, 0.15) 0px, transparent 45%),
+                radial-gradient(at 80% 85%, rgba(167, 139, 250, 0.16) 0px, transparent 50%),
+                radial-gradient(at 12% 82%, rgba(52, 211, 153, 0.14) 0px, transparent 45%);
             background-attachment: fixed;
             color: #334155;
             overflow-x: hidden;
         }
 
-        /* Fun patterned background dots */
-        .dot-pattern {
+        .grid-dots {
             position: fixed;
             inset: 0;
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 30px 30px;
-            opacity: 0.4;
-            z-index: -2;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1.25px, transparent 1.25px);
+            background-size: 28px 28px;
+            z-index: -1;
             pointer-events: none;
         }
 
-        /* Floating decorative blobs for a playful feel */
-        .blob {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(40px);
-            z-index: -1;
-            opacity: 0.6;
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatGentle 4.5s ease-in-out infinite;
         }
 
-        /* Custom soft scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #f8fafc; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        /* Smooth fade-in animation for tab switching */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .fade-in {
-            animation: fadeIn 0.4s ease-out forwards;
+        .fade-up {
+            animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
+        /* Confetti particles for clickable hero star */
+        .confetti-piece {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 100;
+            transition: transform 0.9s cubic-bezier(0.12, 0.8, 0.32, 1), opacity 0.9s ease-out;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
-
-    <!-- JavaScript to handle switching between sections -->
-    <script>
-        function showSection(sectionId) {
-            // Hide all sections first
-            document.getElementById('academics-content').classList.add('hidden');
-            document.getElementById('creativity-content').classList.add('hidden');
-            document.getElementById('volunteering-content').classList.add('hidden');
-
-            // Remove and re-add the fade-in class to restart the animation
-            const targetSection = document.getElementById(sectionId);
-            targetSection.classList.remove('hidden', 'fade-in');
-            
-            // Trigger reflow to restart animation
-            void targetSection.offsetWidth; 
-            
-            targetSection.classList.add('fade-in');
-        }
-    </script>
 </head>
 <body class="antialiased min-h-screen relative selection:bg-candy-pink selection:text-white">
 
-    <!-- Background Decor -->
-    <div class="dot-pattern"></div>
-    <div class="blob bg-candy-blue/20 w-96 h-96 top-0 left-[-10%] animate-float-slow"></div>
-    <div class="blob bg-candy-pink/20 w-80 h-80 bottom-20 right-[-5%] animate-float-fast" style="animation-delay: 2s;"></div>
-    <div class="blob bg-candy-yellow/20 w-64 h-64 top-[40%] left-[20%] animate-float-slow" style="animation-delay: 1s;"></div>
+    <div class="grid-dots"></div>
 
-    <header class="relative pt-16 pb-12 px-4 text-center z-10">
-        <!-- Profile Picture Container -->
-        <div class="relative inline-block mb-6 group">
-            <div class="absolute inset-[-8px] rounded-full border-4 border-dashed border-candy-purple/40 group-hover:rotate-180 transition-transform duration-700 ease-in-out"></div>
-            
-            <img src="vaanibansal.jpg" alt="Vaani Bansal" 
-                 class="relative w-40 h-40 object-cover rounded-full border-4 border-white shadow-xl z-10 group-hover:scale-105 transition-transform duration-300">
-            
-            <div class="absolute -bottom-2 -right-2 bg-candy-yellow text-white w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg border-4 border-white z-20 animate-bounce">
-                <i class="fas fa-star"></i>
-            </div>
-        </div>
-        
-        <h1 class="font-heading text-5xl md:text-6xl font-extrabold text-slate-800 tracking-tight mb-4 drop-shadow-sm">
-            Vaani Bansal
-        </h1>
-        
-        <div class="flex flex-wrap justify-center gap-3 max-w-2xl mx-auto">
-            <span class="px-5 py-2 rounded-full bg-white shadow-sm border border-slate-100 text-sm font-bold text-candy-blue flex items-center gap-2 hover:-translate-y-1 transition-transform cursor-default">
-                <i class="fas fa-book-open"></i> Student
-            </span>
-            <span class="px-5 py-2 rounded-full bg-white shadow-sm border border-slate-100 text-sm font-bold text-candy-pink flex items-center gap-2 hover:-translate-y-1 transition-transform cursor-default">
-                <i class="fas fa-lightbulb"></i> Learner
-            </span>
-            <span class="px-5 py-2 rounded-full bg-white shadow-sm border border-slate-100 text-sm font-bold text-candy-purple flex items-center gap-2 hover:-translate-y-1 transition-transform cursor-default">
-                <i class="fas fa-magic"></i> Mathemagician
-            </span>
-        </div>
-    </header>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 space-y-8 relative z-10">
 
-    <main class="max-w-4xl mx-auto px-4 pb-20 relative z-10 space-y-8">
-        
-        <!-- ABOUT ME -->
-        <section class="bg-white/80 backdrop-blur-md rounded-[2rem] p-8 md:p-10 shadow-xl shadow-indigo-100/50 border border-white">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-6 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-candy-blue/10 flex items-center justify-center text-candy-blue transform -rotate-6">
-                    <i class="fas fa-hand-sparkles"></i>
-                </div>
-                About Me
-            </h2>
-            <p class="text-slate-600 text-lg md:text-xl leading-relaxed font-medium">
-                <strong class="text-candy-pink text-2xl font-heading">Hello! I am Vaani.</strong> 👋 <br><br>
-                Welcome to my personal page! I am a 3rd grader at <a href="https://www.harker.org/" class="inline-block text-candy-blue hover:text-candy-purple font-bold underline decoration-4 underline-offset-4 transition-colors" target="_blank">The Harker School</a> who loves exploring new ideas. 
-                This website is a collection of my academic achievements and the things I love to do. I am an avid reader and I love exploring amazing adventures in books!
-            </p>
-        </section>
+        <!-- HERO + ABOUT BENTO CARD -->
+        <header class="bg-white/90 backdrop-blur-md rounded-[2rem] p-6 sm:p-10 shadow-soft border border-white relative overflow-hidden">
+            <!-- Subtle decorative top accent strip -->
+            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-sky-400 via-purple-400 to-rose-400"></div>
 
-        <!-- INTERESTS & SKILLS (Clickable Tabs) -->
-        <section class="bg-white/80 backdrop-blur-md rounded-[2rem] p-8 md:p-10 shadow-xl shadow-indigo-100/50 border border-white">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-candy-pink/10 flex items-center justify-center text-candy-pink transform rotate-6">
-                    <i class="fas fa-heart"></i>
-                </div>
-                Click to Explore My World!
-            </h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Academics Tab -->
-                <div onclick="showSection('academics-content')" class="cursor-pointer bg-white rounded-3xl p-6 text-center shadow-sm border-2 border-indigo-50 hover:border-candy-blue hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-candy-blue/10 flex items-center justify-center text-4xl text-candy-blue mb-4 group-hover:scale-110 group-hover:rotate-12 transition-transform">
-                        <i class="fas fa-square-root-alt"></i>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 pt-2">
+                <!-- Profile Avatar -->
+                <div class="relative shrink-0 group">
+                    <div class="p-1.5 rounded-full bg-gradient-to-tr from-sky-400 via-purple-400 to-rose-400 shadow-lg group-hover:scale-[1.03] transition-transform duration-300">
+                        <img src="vaanibansal.jpg" alt="Vaani Bansal"
+                             class="w-36 h-36 sm:w-44 sm:h-44 object-cover rounded-full border-4 border-white bg-slate-100">
                     </div>
-                    <strong class="block font-heading text-xl text-slate-800 mb-2">Academics</strong>
-                    <p class="text-slate-500 font-medium text-sm">Mathematics, Science, and Reading!</p>
-                </div>
-                
-                <!-- Creativity Tab -->
-                <div onclick="showSection('creativity-content')" class="cursor-pointer bg-white rounded-3xl p-6 text-center shadow-sm border-2 border-indigo-50 hover:border-candy-purple hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group block">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-candy-purple/10 flex items-center justify-center text-4xl text-candy-purple mb-4 group-hover:scale-110 group-hover:-rotate-12 transition-transform">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <strong class="block font-heading text-xl text-slate-800 mb-2">Creativity</strong>
-                    <p class="text-slate-500 font-medium text-sm">Podcast, Drama, and Dance!</p>
-                </div>
-                
-                <!-- Volunteering Tab (Formerly Sports) -->
-                <div onclick="showSection('volunteering-content')" class="cursor-pointer bg-white rounded-3xl p-6 text-center shadow-sm border-2 border-indigo-50 hover:border-candy-mint hover:shadow-lg hover:-translate-y-2 transition-all duration-300 group">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-candy-mint/10 flex items-center justify-center text-4xl text-candy-mint mb-4 group-hover:scale-110 group-hover:rotate-12 transition-transform">
-                        <i class="fas fa-hand-holding-heart"></i>
-                    </div>
-                    <strong class="block font-heading text-xl text-slate-800 mb-2">Giving Back</strong>
-                    <p class="text-slate-500 font-medium text-sm">Volunteering & Community!</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- DYNAMIC CONTENT AREA -->
-        
-        <!-- 1. ACADEMICS CONTENT (Visible by Default) -->
-        <section id="academics-content" class="fade-in bg-white/80 backdrop-blur-md rounded-[2rem] p-8 md:p-10 shadow-xl shadow-indigo-100/50 border border-white">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-candy-yellow/20 flex items-center justify-center text-amber-500 transform -rotate-3">
-                    <i class="fas fa-trophy"></i>
-                </div>
-                My Trophies & Awards
-            </h2>
-
-            <div class="space-y-4">
-                <!-- ThinkCup Fall 2026 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl text-slate-500">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">ThinkCup Fall 2026</h3>
-                        <p class="text-slate-600 mt-1 font-medium"><strong class="text-slate-500 text-lg">Silver medal</strong> in Grade 3 level math competition.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-sm font-bold whitespace-nowrap">
-                        Nov 2026
-                    </div>
-                </div>
-
-                <!-- SVMT 2026 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl text-emerald-500">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">Silicon Valley Math Tournament (SVMT)</h3>
-                        <p class="text-slate-600 mt-1 font-medium">Achieved <strong class="text-emerald-500">Rank 10</strong> in Grade 2 level math competition.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-sm font-bold whitespace-nowrap">
-                        June 2026
-                    </div>
-                </div>
-                
-                <!-- Continental Math League -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-candy-yellow transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-yellow-100 flex items-center justify-center text-3xl text-amber-500">
+                    <!-- Interactive Star Badge (Click for confetti!) -->
+                    <button id="star-confetti-btn" type="button" title="Click for a surprise!"
+                            aria-label="Celebrate with confetti"
+                            class="absolute -bottom-1 -right-1 bg-amber-400 hover:bg-amber-300 active:scale-90 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-xl shadow-md border-4 border-white transition-all duration-200 animate-float cursor-pointer">
                         <i class="fas fa-star"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">Continental Math League (CML)</h3>
-                        <p class="text-slate-600 mt-1 font-medium">Achieved <strong class="text-candy-pink text-lg">Distinction</strong> in the national mathematics competition.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 text-sm font-bold whitespace-nowrap">
-                        Spring 2026
-                    </div>
+                    </button>
                 </div>
 
-                <!-- Noetic Spring 2026 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-candy-blue transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl text-blue-500">
-                        <i class="fas fa-award"></i>
+                <!-- Name, Tags & Bio -->
+                <div class="flex-1 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-extrabold tracking-wide uppercase mb-3 border border-rose-100">
+                        <i class="fas fa-sparkles"></i> Grade 3 &bull; The Harker School
                     </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">Noetic Spring 2026</h3>
-                        <p class="text-slate-600 mt-1 font-medium">
-                            <strong class="text-blue-600 text-lg">National Honor Roll</strong> in Grade 2 level <a href="https://www.noetic-learning.com/mathcontest/results/2026Spring/grade2_honor.htm?filterTypes=Public_Private_Afterschool+Institution#CA" target="_blank" class="text-candy-blue hover:text-candy-purple underline decoration-2 underline-offset-2 transition-colors">math competition</a>.<br>
-                            <span class="inline-flex items-center gap-1 bg-candy-blue/10 text-candy-blue px-2 py-0.5 rounded-md font-bold mt-2"><i class="fas fa-users"></i> Team Leader</span> for scoring highest marks on the team.
-                        </p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-sm font-bold whitespace-nowrap">
-                        May 2026
-                    </div>
-                </div>
 
-                <!-- ThinkCup Spring 2026 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl text-slate-500">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">ThinkCup Spring 2026</h3>
-                        <p class="text-slate-600 mt-1 font-medium"><strong class="text-slate-500 text-lg">Silver medal</strong> in Grade 2 level math competition.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-sm font-bold whitespace-nowrap">
-                        April 2026
-                    </div>
-                </div>
-                
-                <!-- Noetic Fall 2025 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-candy-purple transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-purple-100 flex items-center justify-center text-3xl text-purple-500">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">Noetic Fall 2025</h3>
-                        <p class="text-slate-600 mt-1 font-medium"><strong class="text-purple-600 text-lg">National Honor Roll</strong> in Grade 2 level <a href="https://www.noetic-learning.com/mathcontest/results/2025Fall/grade2_honor.htm?filterTypes=Public_Private_Afterschool+Institution#CA" target="_blank" class="text-candy-blue hover:text-candy-purple underline decoration-2 underline-offset-2 transition-colors">math competition</a>.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 text-sm font-bold whitespace-nowrap">
-                        Dec 2025
-                    </div>
-                </div>
-                
-                <!-- ThinkCup 2025 -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-candy-blue transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-cyan-100 flex items-center justify-center text-3xl text-cyan-600">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">ThinkCup 2025</h3>
-                        <p class="text-slate-600 mt-1 font-medium"><strong class="text-amber-500 text-lg">Gold medal</strong> (top 10 rank) in Grade 2 level <a href="https://www.thethinkacademy.com/G2Result?moduleId=6280&current=1" target="_blank" class="text-candy-blue hover:text-candy-purple underline decoration-2 underline-offset-2 transition-colors">math competition</a>.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-cyan-100 text-cyan-700 text-sm font-bold whitespace-nowrap">
-                        Nov 2025
-                    </div>
-                </div>
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+                        Hi, I'm <span class="bg-gradient-to-r from-sky-500 via-purple-500 to-rose-500 bg-clip-text text-transparent">Vaani Bansal!</span> 👋
+                    </h1>
 
-                <!-- AoPS -->
-                <div class="bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 border border-slate-100 shadow-sm hover:shadow-md hover:border-candy-yellow transition-all">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-orange-100 flex items-center justify-center text-3xl text-orange-500">
-                        <i class="fas fa-crown"></i>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-heading text-xl font-bold text-slate-800">AoPS Problem Solvers</h3>
-                        <p class="text-slate-600 mt-1 font-medium"><strong class="text-orange-600 text-lg">National Rank 1</strong> in Grade 2 level math competition.</p>
-                    </div>
-                    <div class="mt-2 sm:mt-0 px-4 py-1.5 rounded-full bg-orange-100 text-orange-700 text-sm font-bold whitespace-nowrap">
-                        May 2025
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed font-semibold mb-5 max-w-2xl">
+                        Welcome to my personal page! I am a 3rd grader at
+                        <a href="https://www.harker.org/" target="_blank" rel="noopener noreferrer"
+                           class="text-sky-600 hover:text-purple-600 font-extrabold underline decoration-sky-300 decoration-2 underline-offset-4 transition-colors">The Harker School</a>
+                        who loves exploring new ideas. This website is a collection of my academic achievements and the things I love to do. I am an avid reader and I love exploring amazing adventures in books!
+                    </p>
+
+                    <!-- Role Pills -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
+                        <span class="px-4 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-sm font-bold text-sky-700 inline-flex items-center gap-2">
+                            <i class="fas fa-book-open text-sky-500"></i> Student
+                        </span>
+                        <span class="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-100 text-sm font-bold text-rose-700 inline-flex items-center gap-2">
+                            <i class="fas fa-lightbulb text-rose-500"></i> Learner
+                        </span>
+                        <span class="px-4 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-sm font-bold text-purple-700 inline-flex items-center gap-2">
+                            <i class="fas fa-wand-magic-sparkles text-purple-500"></i> Mathemagician
+                        </span>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <!-- 2. CREATIVITY CONTENT (Hidden by Default) -->
-        <section id="creativity-content" class="hidden bg-white/80 backdrop-blur-md rounded-[2rem] p-8 md:p-10 shadow-xl shadow-indigo-100/50 border border-white">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-candy-purple/20 flex items-center justify-center text-candy-purple transform -rotate-3">
+            <!-- Quick Highlights Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-100">
+                <div class="rounded-2xl bg-sky-50/70 border border-sky-100/80 p-3.5 sm:p-4 text-center">
+                    <div class="font-heading text-2xl sm:text-3xl font-bold text-sky-600">9</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">Math Awards</div>
+                </div>
+                <div class="rounded-2xl bg-amber-50/70 border border-amber-100/80 p-3.5 sm:p-4 text-center">
+                    <div class="font-heading text-2xl sm:text-3xl font-bold text-amber-600">#1</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">AoPS National</div>
+                </div>
+                <div class="rounded-2xl bg-purple-50/70 border border-purple-100/80 p-3.5 sm:p-4 text-center">
+                    <div class="font-heading text-2xl sm:text-3xl font-bold text-purple-600">3</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">Creative Passions</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- EXPLORE NAVIGATION TABS -->
+        <nav aria-label="Explore Vaani's World" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button type="button" id="tab-academics" onclick="showSection('academics')" aria-selected="true"
+                    class="tab-card text-left bg-white/95 rounded-3xl p-5 shadow-card border-2 transition-all duration-200 flex items-center gap-4 group cursor-pointer focus:outline-none">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                    <i class="fas fa-square-root-variable"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
+                        Academics
+                        <span class="tab-dot w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                    </div>
+                    <p class="text-slate-500 text-sm font-semibold truncate">Math, Science &amp; Reading</p>
+                </div>
+            </button>
+
+            <button type="button" id="tab-creativity" onclick="showSection('creativity')" aria-selected="false"
+                    class="tab-card text-left bg-white/95 rounded-3xl p-5 shadow-card border-2 transition-all duration-200 flex items-center gap-4 group cursor-pointer focus:outline-none">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                     <i class="fas fa-palette"></i>
                 </div>
-                My Creative World
-            </h2>
-
-            <div class="space-y-6">
-                
-                <!-- Podcast Section -->
-                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:border-candy-blue transition-colors">
-                    <h3 class="text-2xl font-heading font-bold text-candy-blue mb-4 flex items-center gap-3">
-                        <i class="fas fa-microphone-alt"></i> Podcast
-                    </h3>
-                    
-                    <!-- Custom Audio Player Container -->
-                    <div class="bg-candy-blue/10 p-5 rounded-2xl border border-candy-blue/20 flex flex-col gap-3">
-                        <div>
-                            <h4 class="font-heading text-xl font-bold text-slate-800">Mythical Menagerie</h4>
-                            <p class="text-slate-500 text-sm font-bold mt-1">By Chloe and Vaani &bull; July, 2026</p>
-                        </div>
-                        
-                        <!-- The HTML5 Audio Player -->
-                        <audio controls class="w-full h-12 rounded-full outline-none">
-                            <source src="Mythical_Menagerie.mp3" type="audio/mpeg">
-                            Your browser does not support the audio player.
-                        </audio>
+                <div class="flex-1 min-w-0">
+                    <div class="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
+                        Creativity
+                        <span class="tab-dot w-2.5 h-2.5 rounded-full bg-purple-500 hidden"></span>
                     </div>
+                    <p class="text-slate-500 text-sm font-semibold truncate">Podcast, Drama &amp; Dance</p>
                 </div>
+            </button>
 
-                <!-- Drama Section -->
-                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:border-candy-pink transition-colors">
-                    <h3 class="text-2xl font-heading font-bold text-candy-pink mb-6 flex items-center gap-3">
-                        <i class="fas fa-theater-masks"></i> Drama Performances
-                    </h3>
-                    
-                    <!-- Side-by-side grid for Landscape (left) and Portrait (right) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                        
-                        <!-- June 2025 Video (Landscape) -->
-                        <div class="flex flex-col">
-                            <p class="text-slate-500 font-bold mb-2">June 2025</p>
-                            <!-- Standard 16:9 Landscape Video Container -->
-                            <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-candy-pink/20 shadow-sm bg-black">
-                                <iframe 
-                                    class="w-full h-full"
-                                    src="https://www.youtube.com/embed/MIYH3-DlB8s?rel=0" 
-                                    title="Drama Performance June 2025" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                                </iframe>
-                            </div>
-                        </div>
-
-                        <!-- July 2026 Video (Portrait) -->
-                        <div class="flex flex-col md:items-center">
-                            <p class="text-slate-500 font-bold mb-2 w-full md:max-w-[280px]">CMT San Jose, July 2026</p>
-                            <!-- Responsive Portrait Video Embed Container -->
-                            <div class="w-full max-w-[280px] aspect-[9/16] rounded-2xl overflow-hidden border-4 border-candy-pink/20 shadow-sm bg-black">
-                                <iframe 
-                                    class="w-full h-full"
-                                    src="https://www.youtube.com/embed/VOTjKE1bQNU?rel=0" 
-                                    title="CMT Drama Performance" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                                </iframe>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Dance Section -->
-                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:border-candy-yellow transition-colors">
-                    <h3 class="text-2xl font-heading font-bold text-candy-yellow mb-6 flex items-center gap-3">
-                        <i class="fas fa-music"></i> Dance Performances
-                    </h3>
-                    
-                    <!-- Side-by-side video grid for larger screens -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                        <!-- March 2022 Video -->
-                        <div class="flex flex-col">
-                            <p class="text-slate-500 font-bold mb-2">March 2022</p>
-                            <!-- Standard 16:9 Landscape Video Container -->
-                            <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-candy-yellow/20 shadow-sm bg-black">
-                                <iframe 
-                                    class="w-full h-full"
-                                    src="https://www.youtube.com/embed/TBWyN0hDaAE?rel=0" 
-                                    title="Dance Performance March 2022" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                                </iframe>
-                            </div>
-                        </div>
-
-                        <!-- November 2022 Video -->
-                        <div class="flex flex-col">
-                            <p class="text-slate-500 font-bold mb-2">November 2022</p>
-                            <!-- Standard 16:9 Landscape Video Container -->
-                            <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-candy-yellow/20 shadow-sm bg-black">
-                                <iframe 
-                                    class="w-full h-full"
-                                    src="https://www.youtube.com/embed/cWP5zdVDpik?rel=0" 
-                                    title="Dance Performance November 2022" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                                </iframe>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. VOLUNTEERING CONTENT (Hidden by Default) -->
-        <section id="volunteering-content" class="hidden bg-white/80 backdrop-blur-md rounded-[2rem] p-8 md:p-10 shadow-xl shadow-indigo-100/50 border border-white">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-8 flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-candy-mint/20 flex items-center justify-center text-candy-mint transform -rotate-3">
+            <button type="button" id="tab-volunteering" onclick="showSection('volunteering')" aria-selected="false"
+                    class="tab-card text-left bg-white/95 rounded-3xl p-5 shadow-card border-2 transition-all duration-200 flex items-center gap-4 group cursor-pointer focus:outline-none">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                     <i class="fas fa-hand-holding-heart"></i>
                 </div>
-                My Volunteering
-            </h2>
-
-            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:border-candy-mint transition-colors">
-                <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
-                    
-                    <!-- Portrait Image (Small width) -->
-                    <div class="shrink-0">
-                        <img src="MoneyPlantSale_July2026.jpg" alt="Vaani's Charity Plant Sale" class="w-48 object-cover rounded-2xl border-4 border-candy-mint/20 shadow-sm rotate-2 hover:rotate-0 transition-transform">
+                <div class="flex-1 min-w-0">
+                    <div class="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
+                        Giving Back
+                        <span class="tab-dot w-2.5 h-2.5 rounded-full bg-emerald-500 hidden"></span>
                     </div>
-                    
-                    <!-- Details -->
+                    <p class="text-slate-500 text-sm font-semibold truncate">Volunteering &amp; Community</p>
+                </div>
+            </button>
+        </nav>
+
+        <!-- MAIN DYNAMIC CONTENT -->
+        <main>
+
+            <!-- 1. ACADEMICS SECTION -->
+            <section id="academics-content" class="fade-up bg-white/90 backdrop-blur-md rounded-[2rem] p-6 sm:p-10 shadow-soft border border-white">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl text-amber-500">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">My Trophies &amp; Awards</h2>
+                            <p class="text-slate-500 text-sm font-semibold">Math competitions &amp; national recognitions</p>
+                        </div>
+                    </div>
+
+                    <!-- Grade Filter Pills -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-2xl self-start sm:self-auto" role="group" aria-label="Filter awards by grade">
+                        <button type="button" onclick="filterAwards('all')" data-filter="all"
+                                class="filter-btn px-4 py-1.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-900 shadow-sm cursor-pointer">
+                            All (9)
+                        </button>
+                        <button type="button" onclick="filterAwards('grade3')" data-filter="grade3"
+                                class="filter-btn px-4 py-1.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Grade 3 (2)
+                        </button>
+                        <button type="button" onclick="filterAwards('grade2')" data-filter="grade2"
+                                class="filter-btn px-4 py-1.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Grade 2 (7)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5">
+
+                    <!-- Noetic Fall 2026 (NEW) -->
+                    <article data-grade="grade3" class="award-card bg-gradient-to-r from-indigo-50/60 via-white to-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border-2 border-indigo-200/80 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-indigo-100 flex items-center justify-center text-2xl text-indigo-600">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="font-heading text-xl font-bold text-slate-900">Noetic Fall 2026</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-extrabold uppercase tracking-wide">New</span>
+                            </div>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-indigo-600 font-extrabold">Honorable Mention</strong> in Grade 3 level math competition.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 self-start sm:self-center">
+                            <span class="px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">Dec 2026</span>
+                        </div>
+                    </article>
+
+                    <!-- ThinkCup Fall 2026 -->
+                    <article data-grade="grade3" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-slate-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl text-slate-500">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">ThinkCup Fall 2026</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-slate-600 font-extrabold">Silver medal</strong> in Grade 3 level math competition.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs sm:text-sm font-extrabold whitespace-nowrap">Nov 2026</span>
+                    </article>
+
+                    <!-- SVMT 2026 -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-emerald-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl text-emerald-600">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Silicon Valley Math Tournament (SVMT)</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                Achieved <strong class="text-emerald-600 font-extrabold">Rank 10</strong> in Grade 2 level math competition.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">June 2026</span>
+                    </article>
+
+                    <!-- Continental Math League -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-amber-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl text-amber-500">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Continental Math League (CML)</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                Achieved <strong class="text-rose-500 font-extrabold">Distinction</strong> in the national mathematics competition.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">Spring 2026</span>
+                    </article>
+
+                    <!-- Noetic Spring 2026 -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-sky-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl text-sky-600">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Noetic Spring 2026</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-sky-600 font-extrabold">National Honor Roll</strong> in Grade 2 level
+                                <a href="https://www.noetic-learning.com/mathcontest/results/2026Spring/grade2_honor.htm?filterTypes=Public_Private_Afterschool+Institution#CA"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="text-sky-600 hover:text-purple-600 underline decoration-sky-300 decoration-2 underline-offset-2 transition-colors">math competition</a>.
+                            </p>
+                            <div class="mt-2 inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-sky-700 px-3 py-1 rounded-lg text-xs font-extrabold">
+                                <i class="fas fa-users"></i> Team Leader — highest score on the team
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">May 2026</span>
+                    </article>
+
+                    <!-- ThinkCup Spring 2026 -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-slate-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl text-slate-500">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">ThinkCup Spring 2026</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-slate-600 font-extrabold">Silver medal</strong> in Grade 2 level math competition.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs sm:text-sm font-extrabold whitespace-nowrap">April 2026</span>
+                    </article>
+
+                    <!-- Noetic Fall 2025 -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-purple-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl text-purple-600">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Noetic Fall 2025</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-purple-600 font-extrabold">National Honor Roll</strong> in Grade 2 level
+                                <a href="https://www.noetic-learning.com/mathcontest/results/2025Fall/grade2_honor.htm?filterTypes=Public_Private_Afterschool+Institution#CA"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="text-sky-600 hover:text-purple-600 underline decoration-sky-300 decoration-2 underline-offset-2 transition-colors">math competition</a>.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">Dec 2025</span>
+                    </article>
+
+                    <!-- ThinkCup 2025 -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-cyan-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-cyan-100 flex items-center justify-center text-2xl text-cyan-600">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">ThinkCup 2025</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-amber-500 font-extrabold">Gold medal</strong> (top 10 rank) in Grade 2 level
+                                <a href="https://www.thethinkacademy.com/G2Result?moduleId=6280&current=1"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="text-sky-600 hover:text-purple-600 underline decoration-sky-300 decoration-2 underline-offset-2 transition-colors">math competition</a>.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-cyan-100 text-cyan-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">Nov 2025</span>
+                    </article>
+
+                    <!-- AoPS -->
+                    <article data-grade="grade2" class="award-card bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-100 shadow-card hover:border-orange-300 hover:shadow-md transition-all">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-orange-100 flex items-center justify-center text-2xl text-orange-500">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">AoPS Problem Solvers</h3>
+                            <p class="text-slate-600 mt-1 font-semibold">
+                                <strong class="text-orange-600 font-extrabold">National Rank 1</strong> in Grade 2 level math competition.
+                            </p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-700 text-xs sm:text-sm font-extrabold whitespace-nowrap">May 2025</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 2. CREATIVITY SECTION -->
+            <section id="creativity-content" class="hidden bg-white/90 backdrop-blur-md rounded-[2rem] p-6 sm:p-10 shadow-soft border border-white">
+                <div class="flex items-center gap-3.5 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl text-purple-600">
+                        <i class="fas fa-palette"></i>
+                    </div>
                     <div>
-                        <h3 class="text-2xl font-heading font-bold text-candy-mint mb-2 flex items-center gap-3">
-                            <i class="fas fa-leaf"></i> Charity Plant Sale
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">My Creative World</h2>
+                        <p class="text-slate-500 text-sm font-semibold">Stories on the mic &amp; performances on stage</p>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+
+                    <!-- Podcast Featured Card -->
+                    <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-6 sm:p-7 border border-sky-100 shadow-card">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-5">
+                            <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white flex items-center justify-center text-3xl shadow-md">
+                                <i class="fas fa-microphone-lines"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-extrabold uppercase tracking-wide mb-1">Podcast Episode</span>
+                                <h3 class="font-heading text-2xl font-bold text-slate-900">Mythical Menagerie</h3>
+                                <p class="text-slate-500 text-sm font-bold">By Chloe and Vaani &bull; July 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/90 rounded-2xl p-3 border border-sky-100 shadow-sm">
+                            <audio controls class="w-full h-11 outline-none">
+                                <source src="Mythical_Menagerie.mp3" type="audio/mpeg">
+                                Your browser does not support the audio player.
+                            </audio>
+                        </div>
+                    </div>
+
+                    <!-- Drama Performances (Balanced 12-col Grid) -->
+                    <div class="rounded-3xl bg-white p-6 sm:p-7 border border-slate-100 shadow-card">
+                        <h3 class="font-heading text-2xl font-bold text-rose-500 mb-6 flex items-center gap-2.5">
+                            <i class="fas fa-masks-theater"></i> Drama Performances
                         </h3>
-                        <p class="text-slate-500 font-bold mb-4">July 2026</p>
-                        
-                        <p class="text-slate-600 text-lg font-medium leading-relaxed">
-                            I hosted a plant sale! All the proceeds from selling my beautiful money plants went directly to the <strong class="text-slate-800">Sacred Heart Community Service</strong> charity in San Jose to help support our local community.
-                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <!-- Landscape Video (7 cols) -->
+                            <div class="lg:col-span-7 flex flex-col">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="font-heading font-bold text-slate-800 text-lg">Stage Performance</span>
+                                    <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-extrabold">June 2025</span>
+                                </div>
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-rose-100 shadow-sm bg-slate-900">
+                                    <iframe
+                                        class="w-full h-full"
+                                        src="https://www.youtube.com/embed/MIYH3-DlB8s?rel=0"
+                                        title="Drama Performance June 2025"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+
+                            <!-- Portrait Video Showcase (5 cols) -->
+                            <div class="lg:col-span-5 bg-rose-50/50 border border-rose-100 rounded-2xl p-5 flex flex-col items-center">
+                                <div class="w-full flex items-center justify-between mb-3">
+                                    <span class="font-heading font-bold text-slate-800 text-lg">CMT San Jose</span>
+                                    <span class="px-3 py-1 rounded-full bg-white text-rose-600 text-xs font-extrabold border border-rose-100">July 2026</span>
+                                </div>
+                                <div class="w-full max-w-[240px] aspect-[9/16] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-slate-900">
+                                    <iframe
+                                        class="w-full h-full"
+                                        src="https://www.youtube.com/embed/VOTjKE1bQNU?rel=0"
+                                        title="CMT Drama Performance"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dance Performances -->
+                    <div class="rounded-3xl bg-white p-6 sm:p-7 border border-slate-100 shadow-card">
+                        <h3 class="font-heading text-2xl font-bold text-amber-500 mb-6 flex items-center gap-2.5">
+                            <i class="fas fa-music"></i> Dance Performances
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="font-heading font-bold text-slate-800">Spring Recital</span>
+                                    <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold">March 2022</span>
+                                </div>
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-amber-100 shadow-sm bg-slate-900">
+                                    <iframe
+                                        class="w-full h-full"
+                                        src="https://www.youtube.com/embed/TBWyN0hDaAE?rel=0"
+                                        title="Dance Performance March 2022"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="font-heading font-bold text-slate-800">Fall Showcase</span>
+                                    <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold">November 2022</span>
+                                </div>
+                                <div class="w-full aspect-video rounded-2xl overflow-hidden border-4 border-amber-100 shadow-sm bg-slate-900">
+                                    <iframe
+                                        class="w-full h-full"
+                                        src="https://www.youtube.com/embed/cWP5zdVDpik?rel=0"
+                                        title="Dance Performance November 2022"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- CONTACT -->
-        <section class="bg-white/80 backdrop-blur-md rounded-[2rem] p-10 text-center shadow-xl shadow-indigo-100/50 border border-white mt-12">
-            <h2 class="font-heading text-3xl font-extrabold text-slate-800 mb-4 justify-center">
-                <i class="fas fa-paper-plane text-candy-blue mr-3 animate-pulse"></i> Say Hello!
+            <!-- 3. VOLUNTEERING SECTION -->
+            <section id="volunteering-content" class="hidden bg-white/90 backdrop-blur-md rounded-[2rem] p-6 sm:p-10 shadow-soft border border-white">
+                <div class="flex items-center gap-3.5 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl text-emerald-600">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">My Volunteering</h2>
+                        <p class="text-slate-500 text-sm font-semibold">Helping out in our local community</p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/60 p-6 sm:p-8 border border-emerald-100 shadow-card">
+                    <div class="flex flex-col md:flex-row gap-7 items-center md:items-start">
+                        <!-- Polaroid-Style Portrait Photo -->
+                        <div class="shrink-0 bg-white p-2.5 rounded-2xl shadow-md border border-emerald-100 -rotate-1 hover:rotate-0 transition-transform duration-300">
+                            <img src="MoneyPlantSale_July2026.jpg" alt="Vaani's Charity Plant Sale"
+                                 class="w-52 object-cover rounded-xl">
+                        </div>
+
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="flex flex-wrap justify-center md:justify-start items-center gap-2.5 mb-3">
+                                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold uppercase tracking-wide">July 2026</span>
+                                <span class="px-3.5 py-1 rounded-full bg-white border border-emerald-100 text-slate-600 text-xs font-extrabold">San Jose, CA</span>
+                            </div>
+
+                            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-emerald-700 mb-3 inline-flex items-center gap-2.5">
+                                <i class="fas fa-seedling"></i> Charity Plant Sale
+                            </h3>
+
+                            <p class="text-slate-600 text-base sm:text-lg font-semibold leading-relaxed">
+                                I hosted a plant sale! All the proceeds from selling my beautiful money plants went directly to the
+                                <strong class="text-slate-900 font-extrabold">Sacred Heart Community Service</strong> charity in San Jose to help support our local community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- CONTACT CARD -->
+        <section class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 rounded-[2rem] p-8 sm:p-10 text-center text-white shadow-pop relative overflow-hidden">
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-3 flex items-center justify-center gap-3">
+                <i class="fas fa-paper-plane text-amber-300"></i> Say Hello!
             </h2>
-            <p class="text-slate-600 font-medium mb-8 max-w-lg mx-auto text-lg">
+            <p class="text-white/90 font-semibold mb-7 max-w-lg mx-auto text-base sm:text-lg">
                 If you would like to say hello or talk about fun math problems, please reach out via email!
             </p>
-            
-            <a href="mailto:vaanibansal16@gmail.com" class="inline-flex items-center gap-3 bg-gradient-to-r from-candy-blue to-candy-purple text-white px-8 py-4 rounded-full font-heading font-bold text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
-                <i class="fas fa-envelope"></i> Email Vaani
+            <a href="mailto:vaanibansal16@gmail.com"
+               class="inline-flex items-center gap-3 bg-white text-indigo-600 hover:bg-amber-50 px-8 py-4 rounded-full font-heading font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+                <i class="fas fa-envelope text-sky-500"></i> Email Vaani
             </a>
         </section>
 
-    </main>
+        <!-- FOOTER -->
+        <footer class="text-center pt-2 text-slate-500 font-bold text-sm">
+            <p>&copy; <span id="year">2026</span> Vaani Bansal. Made with <i class="fas fa-heart text-rose-500 mx-1"></i> and curiosity.</p>
+        </footer>
 
-    <footer class="text-center pb-8 pt-4 text-slate-500 font-bold text-sm relative z-10">
-        <p>&copy; 2026 Vaani Bansal. Made with <i class="fas fa-heart text-candy-pink mx-1"></i> and curiosity.</p>
-    </footer>
+    </div>
+
+    <script>
+        const tabThemes = {
+            academics: ['border-sky-400', 'ring-4', 'ring-sky-100', 'shadow-md'],
+            creativity: ['border-purple-400', 'ring-4', 'ring-purple-100', 'shadow-md'],
+            volunteering: ['border-emerald-400', 'ring-4', 'ring-emerald-100', 'shadow-md']
+        };
+        const inactiveClasses = ['border-white', 'hover:border-slate-200', 'hover:-translate-y-0.5'];
+
+        function showSection(sectionKey, updateHash = true) {
+            const sections = ['academics', 'creativity', 'volunteering'];
+            if (!sections.includes(sectionKey)) sectionKey = 'academics';
+
+            sections.forEach((key) => {
+                const contentEl = document.getElementById(`${key}-content`);
+                const tabEl = document.getElementById(`tab-${key}`);
+                const dotEl = tabEl.querySelector('.tab-dot');
+                const isActive = key === sectionKey;
+
+                // Toggle section visibility + restart animation
+                if (isActive) {
+                    contentEl.classList.remove('hidden', 'fade-up');
+                    void contentEl.offsetWidth;
+                    contentEl.classList.add('fade-up');
+                } else {
+                    contentEl.classList.add('hidden');
+                }
+
+                // Update active tab styling
+                tabEl.setAttribute('aria-selected', String(isActive));
+                tabEl.classList.remove(...tabThemes[key], ...inactiveClasses);
+                if (isActive) {
+                    tabEl.classList.add(...tabThemes[key]);
+                    dotEl.classList.remove('hidden');
+                } else {
+                    tabEl.classList.add(...inactiveClasses);
+                    dotEl.classList.add('hidden');
+                }
+            });
+
+            if (updateHash && window.location.hash !== `#${sectionKey}`) {
+                history.replaceState(null, '', `#${sectionKey}`);
+            }
+        }
+
+        function filterAwards(grade) {
+            const cards = document.querySelectorAll('.award-card');
+            cards.forEach((card) => {
+                const match = grade === 'all' || card.dataset.grade === grade;
+                card.classList.toggle('hidden', !match);
+            });
+
+            document.querySelectorAll('.filter-btn').forEach((btn) => {
+                const isSelected = btn.dataset.filter === grade;
+                btn.classList.toggle('bg-white', isSelected);
+                btn.classList.toggle('text-slate-900', isSelected);
+                btn.classList.toggle('shadow-sm', isSelected);
+                btn.classList.toggle('text-slate-600', !isSelected);
+            });
+        }
+
+        // Playful confetti burst when clicking the star badge
+        document.getElementById('star-confetti-btn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const colors = ['#38bdf8', '#fb7185', '#a78bfa', '#fbbf24', '#34d399'];
+
+            for (let i = 0; i < 24; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.left = `${originX}px`;
+                piece.style.top = `${originY}px`;
+                document.body.appendChild(piece);
+
+                const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+                const distance = 55 + Math.random() * 85;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance - 25;
+                const rot = Math.random() * 360;
+
+                requestAnimationFrame(() => {
+                    piece.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(0.8)`;
+                    piece.style.opacity = '0';
+                });
+
+                setTimeout(() => piece.remove(), 950);
+            }
+        });
+
+        // Initialize active tab from URL hash and auto-update footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const initialHash = window.location.hash.replace('#', '');
+        showSection(initialHash || 'academics', false);
+    </script>
 
 </body>
 </html>
